@@ -45,7 +45,9 @@ def _(F, RAW, spark):
             (F.col(have[c.lower()]) if c.lower() in have else F.lit(None)).cast(t).alias(c)
             for c, t in COLS.items()
         ]
-        return df.select(*sel, F.lit(int(y)).alias("src_year"), F.lit(int(m)).alias("src_month"))
+        period = f"{y}Q{(int(m) - 1) // 3 + 1}"
+        return df.select(*sel, F.lit(int(y)).alias("src_year"), F.lit(int(m)).alias("src_month"),
+                         F.lit(period).alias("period"))
 
     _paths = sorted((RAW / "taxi").glob("yellow_tripdata_*.parquet"))
     raw = read_month(_paths[0])
@@ -74,15 +76,15 @@ def _(F, add_trip_metrics, flag_drops, raw):
 def _(F, flagged, mo):
     # Satu pass Spark: jumlah baris per file dan per alasan buang.
     _counts = (
-        flagged.groupBy("src_year", "src_month", F.coalesce("drop_reason", F.lit("(dipertahankan)")).alias("status"))
+        flagged.groupBy("period", "src_month", F.coalesce("drop_reason", F.lit("(dipertahankan)")).alias("status"))
         .count().toPandas()
     )
-    drop_by_month = _counts.pivot_table(index=["src_year", "src_month"], columns="status",
+    drop_by_month = _counts.pivot_table(index=["period", "src_month"], columns="status",
                                         values="count", fill_value=0)
     drop_by_month.insert(0, "mentah", drop_by_month.sum(axis=1))
     drop_by_month = drop_by_month.reset_index()
 
-    _yr = _counts.groupby(["src_year", "status"])["count"].sum().unstack(0).fillna(0).astype(int)
+    _yr = _counts.groupby(["period", "status"])["count"].sum().unstack(0).fillna(0).astype(int)
     _yr.columns = _yr.columns.astype(str)
     _tot = _yr.sum()
     drop_summary = _yr.copy()
@@ -111,7 +113,7 @@ def _(F, flagged, mo):
 @app.cell
 def _(drop_summary, mo):
     _d = drop_summary.set_index("status")
-    _r = {y: (_d.loc["kembaran_tarif_negatif", y], _d.loc["tarif_negatif", y]) for y in ("2024", "2025")}
+    _r = {y: (_d.loc["kembaran_tarif_negatif", y], _d.loc["tarif_negatif", y]) for y in ("2024Q1", "2024Q4", "2025Q1")}
     mo.md(
         "## Masalah mutu: tarif negatif = transaksi batal\n\n"
         + "\n".join(f"- **{y}**: {neg:,} baris tarif negatif; {tw:,} trip positif kembarannya ikut dibuang "
@@ -216,14 +218,15 @@ def _(F, mo, trips):
     # Masalah mutu 2: kolom yang sering kosong per tahun.
     _cols = ["passenger_count", "RatecodeID", "congestion_surcharge", "airport_fee", "payment_type"]
     null_share = (
-        trips.groupBy("year").agg(
+        trips.withColumn("period", F.concat_ws("Q", "year", F.ceil(F.col("month") / 3).cast("int")))
+        .groupBy("period").agg(
             F.count("*").alias("baris"),
             *[F.round(100 * F.avg(F.col(c).isNull().cast("int")), 2).alias(f"% null {c}") for c in _cols],
             F.round(100 * F.avg((F.col("payment_type") == 0).cast("int")), 2).alias("% payment_type=0"),
-        ).orderBy("year").toPandas()
+        ).orderBy("period").toPandas()
     )
     mo.vstack([
-        mo.md("## Masalah mutu: kolom kosong per tahun"),
+        mo.md("## Masalah mutu: kolom kosong per periode"),
         mo.ui.table(null_share, selection=None),
         mo.md(
             "Baris dengan `passenger_count`/`RatecodeID` kosong **tidak dibuang**: kolom itu tidak dipakai "

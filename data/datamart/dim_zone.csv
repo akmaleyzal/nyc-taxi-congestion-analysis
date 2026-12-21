@@ -1,0 +1,266 @@
+LocationID,Borough,Zone,service_zone,lat,lon,station,region
+199,Bronx,Rikers Island,Boro Zone,40.791132912175385,-73.88265799878002,laguardia,Non-CBD
+200,Bronx,Riverdale/North Riverdale/Fieldston,Boro Zone,40.899528380462414,-73.90698753009336,laguardia,Non-CBD
+201,Queens,Rockaway Park,Boro Zone,40.57798298905355,-73.843454375935,jfk,Non-CBD
+202,Manhattan,Roosevelt Island,Boro Zone,40.76189933577673,-73.94995272045661,central_park,Non-CBD
+203,Queens,Rosedale,Boro Zone,40.65785240026087,-73.73947394708557,jfk,Non-CBD
+204,Staten Island,Rossville/Woodrow,Boro Zone,40.54033310791905,-74.20782577848908,central_park,Non-CBD
+205,Queens,Saint Albans,Boro Zone,40.69120081596651,-73.76314608999344,jfk,Non-CBD
+206,Staten Island,Saint George/New Brighton,Boro Zone,40.638973105142036,-74.10231443710065,central_park,Non-CBD
+207,Queens,Saint Michaels Cemetery/Woodside,Boro Zone,40.76398556081543,-73.89935257380547,laguardia,Non-CBD
+208,Bronx,Schuylerville/Edgewater Park,Boro Zone,40.82331779920637,-73.82353890835556,laguardia,Non-CBD
+209,Manhattan,Seaport,Yellow Zone,40.70907271927575,-74.0036644890637,central_park,CBD
+210,Brooklyn,Sheepshead Bay,Boro Zone,40.59202360691877,-73.94050725344229,jfk,Non-CBD
+211,Manhattan,SoHo,Yellow Zone,40.72388807206178,-74.001537595119,central_park,CBD
+212,Bronx,Soundview/Bruckner,Boro Zone,40.82790234608126,-73.86967998063875,laguardia,Non-CBD
+213,Bronx,Soundview/Castle Hill,Boro Zone,40.817858732889995,-73.85813493522456,laguardia,Non-CBD
+214,Staten Island,South Beach/Dongan Hills,Boro Zone,40.586786351126506,-74.08551242969664,central_park,Non-CBD
+215,Queens,South Jamaica,Boro Zone,40.69442751519814,-73.79096478957116,jfk,Non-CBD
+216,Queens,South Ozone Park,Boro Zone,40.67615367273828,-73.81945946334606,jfk,Non-CBD
+217,Brooklyn,South Williamsburg,Boro Zone,40.703916468353434,-73.95859683039284,central_park,Non-CBD
+218,Queens,Springfield Gardens North,Boro Zone,40.672089873265485,-73.77303557005662,jfk,Non-CBD
+219,Queens,Springfield Gardens South,Boro Zone,40.66218551815366,-73.76450504650064,jfk,Non-CBD
+220,Bronx,Spuyten Duyvil/Kingsbridge,Boro Zone,40.882403144304504,-73.91066491034819,laguardia,Non-CBD
+23,Staten Island,Bloomfield/Emerson Hill,Boro Zone,40.60644824321456,-74.17088508711518,central_park,Non-CBD
+24,Manhattan,Bloomingdale,Yellow Zone,40.801970515633315,-73.96547935663952,central_park,Non-CBD
+25,Brooklyn,Boerum Hill,Boro Zone,40.685633701389236,-73.98611374740537,central_park,Non-CBD
+26,Brooklyn,Borough Park,Boro Zone,40.630949253264426,-73.98866057160235,central_park,Non-CBD
+27,Queens,Breezy Point/Fort Tilden/Riis Beach,Boro Zone,40.55913475562767,-73.90691199328603,jfk,Non-CBD
+28,Queens,Briarwood/Jamaica Hills,Boro Zone,40.71159648931968,-73.80872922918152,jfk,Non-CBD
+29,Brooklyn,Brighton Beach,Boro Zone,40.58092175157143,-73.96121662082707,jfk,Non-CBD
+30,Queens,Broad Channel,Boro Zone,40.60368693988772,-73.82192752206714,jfk,Non-CBD
+31,Bronx,Bronx Park,Boro Zone,40.8577456645137,-73.875476021769,laguardia,Non-CBD
+32,Bronx,Bronxdale,Boro Zone,40.86400203645688,-73.86490091352941,laguardia,Non-CBD
+33,Brooklyn,Brooklyn Heights,Boro Zone,40.69579808472379,-73.99525009946476,central_park,Non-CBD
+34,Brooklyn,Brooklyn Navy Yard,Boro Zone,40.700855744056895,-73.97118860461832,central_park,Non-CBD
+35,Brooklyn,Brownsville,Boro Zone,40.66400293664021,-73.91025776960004,jfk,Non-CBD
+36,Brooklyn,Bushwick North,Boro Zone,40.70052207677373,-73.91770956300563,laguardia,Non-CBD
+37,Brooklyn,Bushwick South,Boro Zone,40.69499398960595,-73.92223688327427,laguardia,Non-CBD
+38,Queens,Cambria Heights,Boro Zone,40.694341239713864,-73.7355541175096,jfk,Non-CBD
+39,Brooklyn,Canarsie,Boro Zone,40.63803689672874,-73.89973468486835,jfk,Non-CBD
+40,Brooklyn,Carroll Gardens,Boro Zone,40.679198978873586,-73.9959562253434,central_park,Non-CBD
+41,Manhattan,Central Harlem,Boro Zone,40.804333857859646,-73.9512920438505,central_park,Non-CBD
+42,Manhattan,Central Harlem North,Boro Zone,40.81825725007352,-73.94077208625686,central_park,Non-CBD
+43,Manhattan,Central Park,Yellow Zone,40.78247701262956,-73.96555540550416,central_park,Non-CBD
+44,Staten Island,Charleston/Tottenville,Boro Zone,40.525491105467694,-74.23353546082174,central_park,Non-CBD
+221,Staten Island,Stapleton,Boro Zone,40.618768144011085,-74.0737033597097,central_park,Non-CBD
+222,Brooklyn,Starrett City,Boro Zone,40.64752693460645,-73.88241274353281,jfk,Non-CBD
+223,Queens,Steinway,Boro Zone,40.77742668296756,-73.90540739382948,laguardia,Non-CBD
+224,Manhattan,Stuy Town/Peter Cooper Village,Yellow Zone,40.73182059188319,-73.97659759725627,central_park,CBD
+225,Brooklyn,Stuyvesant Heights,Boro Zone,40.688168082551414,-73.93188776883733,central_park,Non-CBD
+226,Queens,Sunnyside,Boro Zone,40.737697934117534,-73.9246727744932,central_park,Non-CBD
+227,Brooklyn,Sunset Park East,Boro Zone,40.64188612045834,-74.00465260064139,central_park,Non-CBD
+228,Brooklyn,Sunset Park West,Boro Zone,40.6523541507658,-74.01127290892376,central_park,Non-CBD
+229,Manhattan,Sutton Place/Turtle Bay North,Yellow Zone,40.756728908130164,-73.96514581879357,central_park,CBD
+230,Manhattan,Times Sq/Theatre District,Yellow Zone,40.75981756630892,-73.98419655676074,central_park,CBD
+231,Manhattan,TriBeCa/Civic Center,Yellow Zone,40.71777262479953,-74.00787966875062,central_park,CBD
+232,Manhattan,Two Bridges/Seward Park,Yellow Zone,40.71473247007374,-73.9830246911011,central_park,CBD
+233,Manhattan,UN/Turtle Bay South,Yellow Zone,40.7499140002832,-73.9704426114888,central_park,CBD
+234,Manhattan,Union Sq,Yellow Zone,40.740337372580385,-73.99045791340126,central_park,CBD
+235,Bronx,University Heights/Morris Heights,Boro Zone,40.85252096966981,-73.91597580807732,laguardia,Non-CBD
+236,Manhattan,Upper East Side North,Yellow Zone,40.78043629001251,-73.95701192571569,central_park,Non-CBD
+237,Manhattan,Upper East Side South,Yellow Zone,40.76861505664597,-73.9656347276456,central_park,Non-CBD
+238,Manhattan,Upper West Side North,Yellow Zone,40.79170489454037,-73.97304882475376,central_park,Non-CBD
+239,Manhattan,Upper West Side South,Yellow Zone,40.78396140232254,-73.97863191501213,central_park,Non-CBD
+240,Bronx,Van Cortlandt Park,Boro Zone,40.8945987094176,-73.88197740171807,laguardia,Non-CBD
+241,Bronx,Van Cortlandt Village,Boro Zone,40.87651214983206,-73.89562019423981,laguardia,Non-CBD
+242,Bronx,Van Nest/Morris Park,Boro Zone,40.846783165014365,-73.8506712011752,laguardia,Non-CBD
+133,Brooklyn,Kensington,Boro Zone,40.640589941044155,-73.97619875860526,central_park,Non-CBD
+134,Queens,Kew Gardens,Boro Zone,40.70805097274512,-73.82871239790836,laguardia,Non-CBD
+135,Queens,Kew Gardens Hills,Boro Zone,40.728377252504124,-73.82119497835998,laguardia,Non-CBD
+136,Bronx,Kingsbridge Heights,Boro Zone,40.86526406538902,-73.90591127837808,laguardia,Non-CBD
+137,Manhattan,Kips Bay,Yellow Zone,40.740438921159985,-73.97649469937753,central_park,CBD
+138,Queens,LaGuardia Airport,Airports,40.774375816732224,-73.873628438905,laguardia,Bandara
+139,Queens,Laurelton,Boro Zone,40.67709753140375,-73.74423479634993,jfk,Non-CBD
+140,Manhattan,Lenox Hill East,Yellow Zone,40.76548395144056,-73.95473906035728,central_park,Non-CBD
+141,Manhattan,Lenox Hill West,Yellow Zone,40.7669480547963,-73.95963501136316,central_park,Non-CBD
+142,Manhattan,Lincoln Square East,Yellow Zone,40.77363319612931,-73.98153235360537,central_park,Non-CBD
+143,Manhattan,Lincoln Square West,Yellow Zone,40.77596514732145,-73.98764569080166,central_park,Non-CBD
+144,Manhattan,Little Italy/NoLiTa,Yellow Zone,40.720888840869414,-73.99691858883845,central_park,CBD
+145,Queens,Long Island City/Hunters Point,Boro Zone,40.74537934472386,-73.94889156149091,central_park,Non-CBD
+146,Queens,Long Island City/Queens Plaza,Boro Zone,40.7542425368685,-73.93482891699269,central_park,Non-CBD
+147,Bronx,Longwood,Boro Zone,40.819675680592404,-73.89895654394591,laguardia,Non-CBD
+148,Manhattan,Lower East Side,Yellow Zone,40.71893830113145,-73.99089636602524,central_park,CBD
+149,Brooklyn,Madison,Boro Zone,40.60491346580296,-73.9481356195044,jfk,Non-CBD
+150,Brooklyn,Manhattan Beach,Boro Zone,40.58047335129937,-73.94362868029341,jfk,Non-CBD
+151,Manhattan,Manhattan Valley,Yellow Zone,40.797961980284185,-73.96816820440822,central_park,Non-CBD
+152,Manhattan,Manhattanville,Boro Zone,40.81797510016538,-73.95378220824526,central_park,Non-CBD
+153,Manhattan,Marble Hill,Boro Zone,40.87596779180345,-73.91037864631267,laguardia,Non-CBD
+154,Brooklyn,Marine Park/Floyd Bennett Field,Boro Zone,40.5935710668724,-73.9025951668913,jfk,Non-CBD
+111,Brooklyn,Green-Wood Cemetery,Boro Zone,40.6521372069835,-73.9902343725172,central_park,Non-CBD
+112,Brooklyn,Greenpoint,Boro Zone,40.7295061687557,-73.9495400125064,central_park,Non-CBD
+113,Manhattan,Greenwich Village North,Yellow Zone,40.73257902625177,-73.99430471629046,central_park,CBD
+114,Manhattan,Greenwich Village South,Yellow Zone,40.72834036831808,-73.99738016307202,central_park,CBD
+115,Staten Island,Grymes Hill/Clifton,Boro Zone,40.61797101224373,-74.08783884644191,central_park,Non-CBD
+116,Manhattan,Hamilton Heights,Boro Zone,40.82701260635862,-73.94852183122826,central_park,Non-CBD
+117,Queens,Hammels/Arverne,Boro Zone,40.59405915427416,-73.78962334972917,jfk,Non-CBD
+118,Staten Island,Heartland Village/Todt Hill,Boro Zone,40.5865548265856,-74.13298451453828,central_park,Non-CBD
+119,Bronx,Highbridge,Boro Zone,40.83782678371632,-73.92615757847184,central_park,Non-CBD
+120,Manhattan,Highbridge Park,Boro Zone,40.84666694529058,-73.93018323017722,central_park,Non-CBD
+121,Queens,Hillcrest/Pomonok,Boro Zone,40.7283329196493,-73.80244388409244,laguardia,Non-CBD
+122,Queens,Hollis,Boro Zone,40.71063914369055,-73.76113689765934,jfk,Non-CBD
+123,Brooklyn,Homecrest,Boro Zone,40.59995386265365,-73.9643335473198,jfk,Non-CBD
+124,Queens,Howard Beach,Boro Zone,40.65824751386554,-73.84491812046143,jfk,Non-CBD
+125,Manhattan,Hudson Sq,Yellow Zone,40.72629040399231,-74.00748580711094,central_park,CBD
+126,Bronx,Hunts Point,Boro Zone,40.812074208419,-73.88553703374541,laguardia,Non-CBD
+127,Manhattan,Inwood,Boro Zone,40.86607489313553,-73.91930842355005,laguardia,Non-CBD
+128,Manhattan,Inwood Hill Park,Boro Zone,40.87237883266891,-73.92436989162407,laguardia,Non-CBD
+129,Queens,Jackson Heights,Boro Zone,40.75731177578887,-73.88531729044477,laguardia,Non-CBD
+130,Queens,Jamaica,Boro Zone,40.704369048395144,-73.79398113023943,jfk,Non-CBD
+131,Queens,Jamaica Estates,Boro Zone,40.72065547306598,-73.77610108565558,jfk,Non-CBD
+132,Queens,JFK Airport,Airports,40.64698510024826,-73.78652986348949,jfk,Bandara
+1,EWR,Newark Airport,EWR,40.69183016020942,-74.17400156582335,central_park,Bandara
+2,Queens,Jamaica Bay,Boro Zone,40.6167461993739,-73.83129979354622,jfk,Non-CBD
+3,Bronx,Allerton/Pelham Gardens,Boro Zone,40.8644737290661,-73.84742178526831,laguardia,Non-CBD
+4,Manhattan,Alphabet City,Yellow Zone,40.723752084513656,-73.97696827423275,central_park,CBD
+5,Staten Island,Arden Heights,Boro Zone,40.55265878064341,-74.1884845979473,central_park,Non-CBD
+6,Staten Island,Arrochar/Fort Wadsworth,Boro Zone,40.60032440946804,-74.07177024696814,central_park,Non-CBD
+7,Queens,Astoria,Boro Zone,40.761492617043416,-73.91969433569268,laguardia,Non-CBD
+8,Queens,Astoria Park,Boro Zone,40.77855862577478,-73.92308626320377,laguardia,Non-CBD
+9,Queens,Auburndale,Boro Zone,40.75103435668625,-73.78794875478073,laguardia,Non-CBD
+10,Queens,Baisley Park,Boro Zone,40.678953084423796,-73.79098676198635,jfk,Non-CBD
+11,Brooklyn,Bath Beach,Boro Zone,40.60427268170341,-74.00748784386454,central_park,Non-CBD
+12,Manhattan,Battery Park,Yellow Zone,40.702945821470706,-74.01556349971031,central_park,CBD
+13,Manhattan,Battery Park City,Yellow Zone,40.71203792466734,-74.01607927269858,central_park,CBD
+14,Brooklyn,Bay Ridge,Boro Zone,40.624833672298784,-74.02989250989917,central_park,Non-CBD
+15,Queens,Bay Terrace/Fort Totten,Boro Zone,40.78333300468807,-73.7859728584091,laguardia,Non-CBD
+16,Queens,Bayside,Boro Zone,40.76273753216462,-73.773421129328,laguardia,Non-CBD
+17,Brooklyn,Bedford,Boro Zone,40.691507021611464,-73.94990480444432,central_park,Non-CBD
+18,Bronx,Bedford Park,Boro Zone,40.86768222238416,-73.89018381165258,laguardia,Non-CBD
+19,Queens,Bellerose,Boro Zone,40.735486510466984,-73.72665540152848,jfk,Non-CBD
+20,Bronx,Belmont,Boro Zone,40.85777944056299,-73.88586744911045,laguardia,Non-CBD
+21,Brooklyn,Bensonhurst East,Boro Zone,40.60142907301787,-73.9835378353786,jfk,Non-CBD
+22,Brooklyn,Bensonhurst West,Boro Zone,40.61221766982807,-73.99525864587217,central_park,Non-CBD
+243,Manhattan,Washington Heights North,Boro Zone,40.857108002784656,-73.93283170503116,central_park,Non-CBD
+244,Manhattan,Washington Heights South,Boro Zone,40.84170843286662,-73.94139929841835,central_park,Non-CBD
+245,Staten Island,West Brighton,Boro Zone,40.63004921487078,-74.1028602135218,central_park,Non-CBD
+246,Manhattan,West Chelsea/Hudson Yards,Yellow Zone,40.753308759459905,-74.004015510997,central_park,CBD
+247,Bronx,West Concourse,Boro Zone,40.82898744957463,-73.92440992567552,laguardia,Non-CBD
+248,Bronx,West Farms/Bronx River,Boro Zone,40.83416531093147,-73.87228957126216,laguardia,Non-CBD
+249,Manhattan,West Village,Yellow Zone,40.73457589628733,-74.0028750231508,central_park,CBD
+250,Bronx,Westchester Village/Unionport,Boro Zone,40.83210137235815,-73.84864087550906,laguardia,Non-CBD
+251,Staten Island,Westerleigh,Boro Zone,40.61688017760961,-74.12534780784581,central_park,Non-CBD
+252,Queens,Whitestone,Boro Zone,40.78819313151755,-73.81565687222097,laguardia,Non-CBD
+253,Queens,Willets Point,Boro Zone,40.760630692999705,-73.84124397042639,laguardia,Non-CBD
+254,Bronx,Williamsbridge/Olinville,Boro Zone,40.88215665234683,-73.8589486251487,laguardia,Non-CBD
+255,Brooklyn,Williamsburg (North Side),Boro Zone,40.718803891962786,-73.957418137725,central_park,Non-CBD
+256,Brooklyn,Williamsburg (South Side),Boro Zone,40.71088001756285,-73.95990457422752,central_park,Non-CBD
+257,Brooklyn,Windsor Terrace,Boro Zone,40.65361164157148,-73.97798212852585,central_park,Non-CBD
+258,Queens,Woodhaven,Boro Zone,40.688721197474635,-73.85576671853603,jfk,Non-CBD
+259,Bronx,Woodlawn/Wakefield,Boro Zone,40.89793210648759,-73.85221512421843,laguardia,Non-CBD
+260,Queens,Woodside,Boro Zone,40.744233614787255,-73.90630719190638,laguardia,Non-CBD
+261,Manhattan,World Trade Center,Yellow Zone,40.709138876290055,-74.01302283777663,central_park,CBD
+262,Manhattan,Yorkville East,Yellow Zone,40.77593230221797,-73.946510478482,central_park,Non-CBD
+263,Manhattan,Yorkville West,Yellow Zone,40.778765739806516,-73.9510100659512,central_park,Non-CBD
+264,Unknown,,,,,central_park,Non-CBD
+265,,Outside of NYC,,,,central_park,Non-CBD
+89,Brooklyn,Flatbush/Ditmas Park,Boro Zone,40.63789963509747,-73.9609680576346,central_park,Non-CBD
+90,Manhattan,Flatiron,Yellow Zone,40.742278583310956,-73.99697147759817,central_park,CBD
+91,Brooklyn,Flatlands,Boro Zone,40.62627246088404,-73.9300971831598,jfk,Non-CBD
+92,Queens,Flushing,Boro Zone,40.76110143981282,-73.82885854846916,laguardia,Non-CBD
+93,Queens,Flushing Meadows-Corona Park,Boro Zone,40.74067383007343,-73.8408652127586,laguardia,Non-CBD
+94,Bronx,Fordham South,Boro Zone,40.858155189262504,-73.89953594476997,laguardia,Non-CBD
+95,Queens,Forest Hills,Boro Zone,40.721431567371695,-73.8476690865716,laguardia,Non-CBD
+96,Queens,Forest Park/Highland Park,Boro Zone,40.69700150786647,-73.87156128983138,laguardia,Non-CBD
+97,Brooklyn,Fort Greene,Boro Zone,40.690786583768606,-73.97488201447085,central_park,Non-CBD
+98,Queens,Fresh Meadows,Boro Zone,40.73446263709672,-73.77725343413636,laguardia,Non-CBD
+99,Staten Island,Freshkills Park,Boro Zone,40.57677255023243,-74.18642081572202,central_park,Non-CBD
+100,Manhattan,Garment District,Yellow Zone,40.75351274051063,-73.98878660968299,central_park,CBD
+101,Queens,Glen Oaks,Boro Zone,40.7459931238638,-73.71102542854422,jfk,Non-CBD
+102,Queens,Glendale,Boro Zone,40.70354608695452,-73.87573702732509,laguardia,Non-CBD
+103,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,40.689860103463396,-74.04528828346133,central_park,Non-CBD
+104,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,40.69876867282416,-74.04077078514581,central_park,Non-CBD
+105,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,40.68878421555064,-74.01907288311025,central_park,Non-CBD
+106,Brooklyn,Gowanus,Boro Zone,40.67351267831359,-73.99064755008354,central_park,Non-CBD
+107,Manhattan,Gramercy,Yellow Zone,40.736823983028,-73.98405214924193,central_park,CBD
+108,Brooklyn,Gravesend,Boro Zone,40.58840360836501,-73.98143142796616,jfk,Non-CBD
+109,Staten Island,Great Kills,Boro Zone,40.551862025100384,-74.15089028926936,central_park,Non-CBD
+110,Staten Island,Great Kills Park,Boro Zone,40.54577972821039,-74.12834311101098,central_park,Non-CBD
+67,Brooklyn,Dyker Heights,Boro Zone,40.61961897784724,-74.0138022807104,central_park,Non-CBD
+68,Manhattan,East Chelsea,Yellow Zone,40.748427330099716,-73.99991779023046,central_park,CBD
+69,Bronx,East Concourse/Concourse Village,Boro Zone,40.831416251873726,-73.91503006978097,laguardia,Non-CBD
+70,Queens,East Elmhurst,Boro Zone,40.76335208099479,-73.86839538868682,laguardia,Non-CBD
+71,Brooklyn,East Flatbush/Farragut,Boro Zone,40.64428766734791,-73.9379661997321,jfk,Non-CBD
+72,Brooklyn,East Flatbush/Remsen Village,Boro Zone,40.65236444541461,-73.9222510147763,jfk,Non-CBD
+73,Queens,East Flushing,Boro Zone,40.7541089058174,-73.80729410935456,laguardia,Non-CBD
+74,Manhattan,East Harlem North,Boro Zone,40.80116912880709,-73.93734565956645,central_park,Non-CBD
+75,Manhattan,East Harlem South,Boro Zone,40.79001067629519,-73.94575022750593,central_park,Non-CBD
+76,Brooklyn,East New York,Boro Zone,40.660934157913516,-73.87682021500545,jfk,Non-CBD
+77,Brooklyn,East New York/Pennsylvania Avenue,Boro Zone,40.666558715822916,-73.89536390861502,jfk,Non-CBD
+78,Bronx,East Tremont,Boro Zone,40.844960407020785,-73.88552154399746,laguardia,Non-CBD
+79,Manhattan,East Village,Yellow Zone,40.72762012203862,-73.98593745737189,central_park,CBD
+80,Brooklyn,East Williamsburg,Boro Zone,40.71536964922777,-73.93679358791371,central_park,Non-CBD
+81,Bronx,Eastchester,Boro Zone,40.880935114971194,-73.83664438962595,laguardia,Non-CBD
+82,Queens,Elmhurst,Boro Zone,40.73949534354321,-73.87711833102385,laguardia,Non-CBD
+83,Queens,Elmhurst/Maspeth,Boro Zone,40.73832393051942,-73.89217342296504,laguardia,Non-CBD
+84,Staten Island,Eltingville/Annadale/Prince's Bay,Boro Zone,40.52868558216074,-74.18767927741474,central_park,Non-CBD
+85,Brooklyn,Erasmus,Boro Zone,40.64611615465694,-73.95162326816069,central_park,Non-CBD
+86,Queens,Far Rockaway,Boro Zone,40.60243266654297,-73.75524330827588,jfk,Non-CBD
+87,Manhattan,Financial District North,Yellow Zone,40.70680842551361,-74.00749595417697,central_park,CBD
+88,Manhattan,Financial District South,Yellow Zone,40.70335788055065,-74.01151502811122,central_park,CBD
+155,Brooklyn,Marine Park/Mill Basin,Boro Zone,40.614591308798495,-73.9152772948163,jfk,Non-CBD
+156,Staten Island,Mariners Harbor,Boro Zone,40.63130767438231,-74.16723425043888,central_park,Non-CBD
+157,Queens,Maspeth,Boro Zone,40.7239948503969,-73.90233075376695,laguardia,Non-CBD
+158,Manhattan,Meatpacking/West Village West,Yellow Zone,40.735035183165536,-74.00898419902205,central_park,CBD
+159,Bronx,Melrose South,Boro Zone,40.818259819567515,-73.91284931727188,laguardia,Non-CBD
+160,Queens,Middle Village,Boro Zone,40.71833678462004,-73.88005123769523,laguardia,Non-CBD
+161,Manhattan,Midtown Center,Yellow Zone,40.758027981780614,-73.97769803041943,central_park,CBD
+162,Manhattan,Midtown East,Yellow Zone,40.75668753761703,-73.97235615813652,central_park,CBD
+163,Manhattan,Midtown North,Yellow Zone,40.76442143877083,-73.9775685689902,central_park,CBD
+164,Manhattan,Midtown South,Yellow Zone,40.748574536935536,-73.98515644836509,central_park,CBD
+165,Brooklyn,Midwood,Boro Zone,40.62092382865366,-73.95682439069675,jfk,Non-CBD
+166,Manhattan,Morningside Heights,Boro Zone,40.809456817038466,-73.96176369363492,central_park,Non-CBD
+167,Bronx,Morrisania/Melrose,Boro Zone,40.827512596179204,-73.90235207986127,laguardia,Non-CBD
+168,Bronx,Mott Haven/Port Morris,Boro Zone,40.80734711637964,-73.91682152686036,laguardia,Non-CBD
+169,Bronx,Mount Hope,Boro Zone,40.8490582850675,-73.90512246225877,laguardia,Non-CBD
+170,Manhattan,Murray Hill,Yellow Zone,40.747745732041416,-73.97849158430556,central_park,CBD
+171,Queens,Murray Hill-Queens,Boro Zone,40.76835161995761,-73.80954532050775,laguardia,Non-CBD
+172,Staten Island,New Dorp/Midland Beach,Boro Zone,40.5717687688568,-74.10501884906712,central_park,Non-CBD
+173,Queens,North Corona,Boro Zone,40.75257918636214,-73.86303757636458,laguardia,Non-CBD
+174,Bronx,Norwood,Boro Zone,40.877137407967325,-73.87902219324532,laguardia,Non-CBD
+175,Queens,Oakland Gardens,Boro Zone,40.74267113545901,-73.75462177515267,laguardia,Non-CBD
+176,Staten Island,Oakwood,Boro Zone,40.56199406259273,-74.12258304711018,central_park,Non-CBD
+177,Brooklyn,Ocean Hill,Boro Zone,40.67664397964763,-73.91363232498134,laguardia,Non-CBD
+178,Brooklyn,Ocean Parkway South,Boro Zone,40.617314684334886,-73.97032564615604,jfk,Non-CBD
+179,Queens,Old Astoria,Boro Zone,40.77157021384708,-73.92833298669437,central_park,Non-CBD
+180,Queens,Ozone Park,Boro Zone,40.67559501020148,-73.84704288454454,jfk,Non-CBD
+181,Brooklyn,Park Slope,Boro Zone,40.67037398076815,-73.9814143075459,central_park,Non-CBD
+182,Bronx,Parkchester,Boro Zone,40.83774862503988,-73.85798693850253,laguardia,Non-CBD
+183,Bronx,Pelham Bay,Boro Zone,40.849172484759066,-73.83158183807096,laguardia,Non-CBD
+184,Bronx,Pelham Bay Park,Boro Zone,40.86827511264998,-73.80785826289072,laguardia,Non-CBD
+185,Bronx,Pelham Parkway,Boro Zone,40.85440494014368,-73.85439389980384,laguardia,Non-CBD
+186,Manhattan,Penn Station/Madison Sq West,Yellow Zone,40.74849716576947,-73.9924375441933,central_park,CBD
+187,Staten Island,Port Richmond,Boro Zone,40.6281659300422,-74.1407886614743,central_park,Non-CBD
+188,Brooklyn,Prospect-Lefferts Gardens,Boro Zone,40.6587446998412,-73.94744186388012,central_park,Non-CBD
+189,Brooklyn,Prospect Heights,Boro Zone,40.67763534192709,-73.96758665136392,central_park,Non-CBD
+190,Brooklyn,Prospect Park,Boro Zone,40.66162171059756,-73.9689138001621,central_park,Non-CBD
+191,Queens,Queens Village,Boro Zone,40.71545380257673,-73.74153154913438,jfk,Non-CBD
+192,Queens,Queensboro Hill,Boro Zone,40.74375187633063,-73.81522924223488,laguardia,Non-CBD
+193,Queens,Queensbridge/Ravenswood,Boro Zone,40.76031345682165,-73.94199734565473,central_park,Non-CBD
+194,Manhattan,Randalls Island,Yellow Zone,40.79100048638114,-73.92459671825807,laguardia,Non-CBD
+195,Brooklyn,Red Hook,Boro Zone,40.67554864701868,-74.00917842827134,central_park,Non-CBD
+196,Queens,Rego Park,Boro Zone,40.72615524559866,-73.86333836634047,laguardia,Non-CBD
+197,Queens,Richmond Hill,Boro Zone,40.694542387843136,-73.83092432071857,jfk,Non-CBD
+198,Queens,Ridgewood,Boro Zone,40.70652682085379,-73.90170917703095,laguardia,Non-CBD
+45,Manhattan,Chinatown,Yellow Zone,40.71245928513739,-73.99815145865257,central_park,CBD
+46,Bronx,City Island,Boro Zone,40.84908569070578,-73.78198762633076,laguardia,Non-CBD
+47,Bronx,Claremont/Bathgate,Boro Zone,40.84274838600934,-73.90031694602088,laguardia,Non-CBD
+48,Manhattan,Clinton East,Yellow Zone,40.76225259858807,-73.98984489811744,central_park,CBD
+49,Brooklyn,Clinton Hill,Boro Zone,40.68796720602666,-73.96236337095125,central_park,Non-CBD
+50,Manhattan,Clinton West,Yellow Zone,40.76623762332233,-73.99513534859953,central_park,CBD
+51,Bronx,Co-Op City,Boro Zone,40.873972431958066,-73.82826339601128,laguardia,Non-CBD
+52,Brooklyn,Cobble Hill,Boro Zone,40.68665117791786,-73.99672407072762,central_park,Non-CBD
+53,Queens,College Point,Boro Zone,40.78091165851523,-73.84281297900017,laguardia,Non-CBD
+54,Brooklyn,Columbia Street,Boro Zone,40.68720061705307,-74.00291135102367,central_park,Non-CBD
+55,Brooklyn,Coney Island,Boro Zone,40.576961310704846,-73.98794360684903,jfk,Non-CBD
+56,Queens,Corona,Boro Zone,40.74140671948839,-73.85884527575486,laguardia,Non-CBD
+57,Queens,Corona,Boro Zone,40.751819339589,-73.85358154819853,laguardia,Non-CBD
+58,Bronx,Country Club,Boro Zone,40.84145193921392,-73.82039328475732,laguardia,Non-CBD
+59,Bronx,Crotona Park,Boro Zone,40.8385502750542,-73.89498592774511,laguardia,Non-CBD
+60,Bronx,Crotona Park East,Boro Zone,40.83399041103495,-73.885900270698,laguardia,Non-CBD
+61,Brooklyn,Crown Heights North,Boro Zone,40.67446971419245,-73.93928693565495,central_park,Non-CBD
+62,Brooklyn,Crown Heights South,Boro Zone,40.666540670529756,-73.94878830363552,central_park,Non-CBD
+63,Brooklyn,Cypress Hills,Boro Zone,40.68383988904606,-73.87817285854047,laguardia,Non-CBD
+64,Queens,Douglaston,Boro Zone,40.760614500456505,-73.73933650195475,laguardia,Non-CBD
+65,Brooklyn,Downtown Brooklyn/MetroTech,Boro Zone,40.69533747220793,-73.98608592282422,central_park,Non-CBD
+66,Brooklyn,DUMBO/Vinegar Hill,Boro Zone,40.702258945128335,-73.98570157060026,central_park,Non-CBD

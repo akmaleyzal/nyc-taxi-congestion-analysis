@@ -96,7 +96,7 @@ def _(F, RAW, Window, spark):
 
     _lcd = (
         spark.read.option("header", True).csv(str(RAW / "weather" / "lcd_*.csv"))
-        .withColumn("station", F.regexp_extract(F.input_file_name(), r"lcd_([a-z_]+)_\d{4}q1", 1))
+        .withColumn("station", F.regexp_extract(F.input_file_name(), r"lcd_([a-z_]+)_\d{4}q\d", 1))
         .where(F.trim("REPORT_TYPE") == "FM-15")
         .withColumn("ts", F.to_timestamp(F.concat("DATE", F.lit("-05:00")), "yyyy-MM-dd'T'HH:mm:ssXXX"))
         .withColumn("hour", F.date_trunc("hour", F.col("ts") + F.expr("INTERVAL 9 MINUTES")))
@@ -112,13 +112,13 @@ def _(F, RAW, Window, spark):
         )
         .dropDuplicates(["station", "hour"])
     )
-    # Grid jam lengkap per stasiun-tahun; jam kosong diisi observasi terakhir maks 3 jam sebelumnya.
+    # Grid jam lengkap per stasiun: Q1 2024, lalu deret bersambung Okt 2024 - Mar 2025.
+    # Jam kosong diisi observasi terakhir maks 3 jam sebelumnya.
+    _ranges = [("2024-01-01 00:00:00", "2024-03-31 23:00:00"), ("2024-10-01 00:00:00", "2025-03-31 23:00:00")]
     _grid = (
-        spark.createDataFrame([(y,) for y in (2024, 2025)], ["year"])
-        .select(F.explode(F.sequence(
-            F.to_timestamp(F.format_string("%d-01-01 00:00:00", "year")),
-            F.to_timestamp(F.format_string("%d-03-31 23:00:00", "year")),
-            F.expr("INTERVAL 1 HOUR"))).alias("hour"))
+        spark.createDataFrame(_ranges, ["start", "end"])
+        .select(F.explode(F.sequence(F.to_timestamp("start"), F.to_timestamp("end"),
+                                     F.expr("INTERVAL 1 HOUR"))).alias("hour"))
         .crossJoin(_lcd.select("station").distinct())
     )
     _w = Window.partitionBy("station").orderBy("hour").rowsBetween(-3, 0)
@@ -140,7 +140,7 @@ def _(F, RAW, Window, spark):
         .withColumn("weather_from_backup", F.col("temp_c").isNull() & F.col("fb_temp_c").isNotNull())
         .select("station", "hour", "weather_from_backup",
                 *[F.when(F.col("temp_c").isNull(), F.col(f"fb_{c}")).otherwise(F.col(c)).alias(c) for c in _cols])
-        .withColumn("is_snow", F.col("wx").rlike(r"SN|PL|FZ"))
+        .withColumn("is_snow", F.col("wx").rlike(r"SN|PL|GS"))  # FZRA/FZFG -> hujan/kabut
         .withColumn("is_rain", F.col("wx").rlike(r"RA|DZ") | (F.col("precip_mm") > 0))
         .withColumn("is_fog", F.col("wx").rlike(r"FG|BR"))
         .withColumn("weather_cat", F.when(F.col("is_snow"), "Salju").when(F.col("is_rain"), "Hujan").otherwise("Kering"))
@@ -153,7 +153,7 @@ def _(F, PROCESSED, mo, spark, weather_hourly):
     WEATHER = PROCESSED / "weather_hourly"
     weather_hourly.write.mode("overwrite").parquet(str(WEATHER))
     weather_summary = (
-        spark.read.parquet(str(WEATHER)).groupBy(F.year("hour").alias("tahun"), "station").agg(
+        spark.read.parquet(str(WEATHER)).groupBy(F.concat_ws("Q", F.year("hour"), F.quarter("hour")).alias("periode"), "station").agg(
             F.count("*").alias("jam"),
             F.sum(F.col("weather_from_backup").cast("int")).alias("jam_diisi_stasiun_lain"),
             F.sum(F.col("temp_c").isNull().cast("int")).alias("jam_tanpa_data"),
@@ -161,7 +161,7 @@ def _(F, PROCESSED, mo, spark, weather_hourly):
             F.sum(F.col("is_snow").cast("int")).alias("jam_salju"),
             F.round(F.sum("precip_mm"), 1).alias("total_presip_mm"),
             F.round(F.avg("temp_c"), 1).alias("suhu_rata2"),
-        ).orderBy("tahun", "station").toPandas()
+        ).orderBy("periode", "station").toPandas()
     )
     mo.vstack([mo.md("## Ringkasan cuaca per stasiun"), mo.ui.table(weather_summary, selection=None)])
     return WEATHER, weather_summary
@@ -226,14 +226,21 @@ def _(F, PROCESSED, WEATHER, Window, dim_zone, spark, zone_agg):
         .join(F.broadcast(_zones), "zone")
     )
 
-    HOLIDAYS = ["2024-01-01", "2024-01-15", "2024-02-19", "2025-01-01", "2025-01-20", "2025-02-17"]
-    _w = Window.partitionBy("zone", F.year("hour")).orderBy("hour")
+    # Libur federal + hari dengan pola perjalanan libur (Jumat setelah Thanksgiving, 24 & 31 Des).
+    HOLIDAYS = ["2024-01-01", "2024-01-15", "2024-02-19",
+                "2024-10-14", "2024-11-11", "2024-11-28", "2024-11-29", "2024-12-24", "2024-12-25", "2024-12-31",
+                "2025-01-01", "2025-01-20", "2025-02-17"]
+    # Lag dihitung per deret bersambung: Q1 2024 sendiri, Okt 2024 - Mar 2025 satu deret.
+    _series = F.when(F.col("hour") < F.lit("2024-04-01").cast("timestamp"), "2024Q1").otherwise("2024Q4-2025Q1")
+    _w = Window.partitionBy("zone", "series").orderBy("hour")
     zone_hour = (
         _grid.join(zone_agg, ["zone", "hour"], "left")
         .fillna({"n_trip": 0, "revenue": 0.0, "cbd_fee_total": 0.0})
         .join(F.broadcast(_weather), ["station", "hour"], "left")
+        .withColumn("series", _series)
         .withColumn("year", F.year("hour"))
         .withColumn("month", F.month("hour"))
+        .withColumn("period", F.concat_ws("Q", F.year("hour"), F.quarter("hour")))
         .withColumn("date", F.to_date("hour"))
         .withColumn("hour_of_day", F.hour("hour"))
         .withColumn("dow", F.dayofweek("hour"))  # 1 = Minggu
@@ -244,6 +251,8 @@ def _(F, PROCESSED, WEATHER, Window, dim_zone, spark, zone_agg):
         .withColumn("n_trip_lag1w", F.lag("n_trip", 168).over(_w))
         .withColumn("mph_lag1h", F.lag("median_mph", 1).over(_w))
         .withColumn("mph_lag1w", F.lag("median_mph", 168).over(_w))
+        .withColumn("n_trip_lag1d", F.lag("n_trip", 24).over(_w))
+        .withColumn("mph_lag1d", F.lag("median_mph", 24).over(_w))
     )
     ZONE_HOUR = PROCESSED / "zone_hour"
     zone_hour.write.mode("overwrite").partitionBy("year").parquet(str(ZONE_HOUR))
@@ -253,13 +262,13 @@ def _(F, PROCESSED, WEATHER, Window, dim_zone, spark, zone_agg):
 
 @app.cell
 def _(F, ZONE_HOUR, mo, spark):
-    zone_hour_summary = spark.read.parquet(str(ZONE_HOUR)).groupBy("year").agg(
+    zone_hour_summary = spark.read.parquet(str(ZONE_HOUR)).groupBy("period").agg(
         F.count("*").alias("baris_zona_jam"),
         F.countDistinct("zone").alias("zona"),
         F.sum("n_trip").alias("total_trip"),
         F.round(100 * F.avg(F.col("temp_c").isNull().cast("int")), 3).alias("% cuaca null"),
         F.round(100 * F.avg((F.col("n_trip") == 0).cast("int")), 1).alias("% jam tanpa trip"),
-    ).orderBy("year").toPandas()
+    ).orderBy("period").toPandas()
     mo.vstack([mo.md("## Ringkasan `zone_hour`"), mo.ui.table(zone_hour_summary, selection=None)])
     return (zone_hour_summary,)
 

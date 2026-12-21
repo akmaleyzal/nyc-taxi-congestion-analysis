@@ -229,3 +229,8 @@ model/
 tools/hadoop/
 spark-warehouse/
 metastore_db/
+
+tmp/
+
+# large datamart CSVs (Parquet versions are committed)
+data/datamart/fact_*.csv

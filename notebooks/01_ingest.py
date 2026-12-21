@@ -41,15 +41,19 @@ def _(RAW, shutil, urllib):
         "HourlyVisibility", "HourlyWindSpeed", "HourlyRelativeHumidity",
     ])
 
+    # Q1 2024 = pembanding kebijakan (YoY); Q4 2024 = deret latih bersambung untuk model permintaan;
+    # Q1 2025 = data utama pasca congestion pricing.
+    PERIODS = {"2024q1": (2024, (1, 2, 3)), "2024q4": (2024, (10, 11, 12)), "2025q1": (2025, (1, 2, 3))}
+
     files = {}
-    for _y in (2024, 2025):
-        for _m in (1, 2, 3):
+    for _tag, (_y, _months) in PERIODS.items():
+        for _m in _months:
             _name = f"yellow_tripdata_{_y}-{_m:02d}.parquet"
             files[f"taxi/{_name}"] = f"{TLC}/trip-data/{_name}"
         for _st, _sid in STATIONS.items():
-            files[f"weather/lcd_{_st}_{_y}q1.csv"] = (
+            files[f"weather/lcd_{_st}_{_tag}.csv"] = (
                 f"{NOAA}?dataset=local-climatological-data&stations={_sid}"
-                f"&startDate={_y}-01-01T00:00:00&endDate={_y}-03-31T23:59:59"
+                f"&startDate={_y}-{_months[0]:02d}-01T00:00:00&endDate={_y}-{_months[-1]:02d}-31T23:59:59"
                 f"&dataTypes={NOAA_TYPES}&format=csv&units=metric"
             )
     files["zones/taxi_zone_lookup.csv"] = f"{TLC}/misc/taxi_zone_lookup.csv"
@@ -100,8 +104,9 @@ def _(RAW, files, mo, pd, pq, status):
     inventory = pd.DataFrame([describe(rel) for rel in files])
     _taxi = inventory[inventory.file.str.startswith("taxi/")]
     _by_year = (
-        _taxi.assign(tahun=_taxi.file.str.extract(r"_(\d{4})-")[0])
-        .groupby("tahun")[["baris", "MB"]].sum().reset_index()
+        _taxi.assign(periode=_taxi.file.str.extract(r"_(\d{4})-(\d{2})").apply(
+            lambda r: f"{r[0]}Q{(int(r[1]) - 1) // 3 + 1}", axis=1))
+        .groupby("periode")[["baris", "MB"]].sum().reset_index()
     )
     mo.vstack([
         mo.md("## Inventaris data mentah"),

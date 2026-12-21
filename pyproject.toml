@@ -15,6 +15,7 @@ dependencies = [
     "pyproj>=3.8.0",
     "pyshp>=2.3",
     "pyspark>=4.0",
+    "scikit-learn>=1.10.0",
     "torch>=2.16.0",
     "xgboost>=2.1",
 ]

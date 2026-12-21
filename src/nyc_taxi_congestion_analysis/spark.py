@@ -41,5 +41,7 @@ def get_spark(app: str = "nyc-taxi", memory: str = "8g"):
         .config("spark.sql.shuffle.partitions", "64")
         .config("spark.sql.session.timeZone", "America/New_York")
         .config("spark.ui.showConsoleProgress", "false")
+        # Shuffle/spill files on the project drive (C: on the dev laptop has little free space).
+        .config("spark.local.dir", str(ROOT / "tmp" / "spark"))
         .getOrCreate()
     )

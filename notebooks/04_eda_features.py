@@ -16,13 +16,14 @@ def _():
     from nyc_taxi_congestion_analysis.spark import PROCESSED, get_spark
 
     spark = get_spark("04-eda")
-    zh = spark.read.parquet(str(PROCESSED / "zone_hour"))
+    # Checkpoint EDA memakai Q1 saja (2024 vs 2025, musim sama); Q4 2024 hanya untuk model prakiraan permintaan.
+    zh = spark.read.parquet(str(PROCESSED / "zone_hour")).where("month <= 3")
     mo.md(
         """
         # 04 · EDA relevansi fitur (checkpoint sebelum model)
 
-        Tujuan: memutuskan dengan bukti (1) ambang **macet** untuk model B, (2) batas minimal trip per
-        zona-jam, (3) fitur mana yang relevan untuk B (macet) dan E (permintaan), (4) perlu tidaknya
+        Tujuan: memutuskan dengan bukti (1) ambang **macet** untuk model risiko kemacetan, (2) batas minimal trip per
+        zona-jam, (3) fitur mana yang relevan untuk model risiko kemacetan dan model prakiraan permintaan, (4) perlu tidaknya
         Q1 2024 ikut data latih. Semua agregasi di Spark; hanya hasil kecil yang dibawa ke pandas.
         """
     )
@@ -99,7 +100,7 @@ def _(F, MIN_TRIP, Window, zh):
 
 @app.cell
 def _(F, mo, plt, zh_norm):
-    # 3. Efek cuaca terhadap kecepatan (B) dan permintaan (E), per region.
+    # 3. Efek cuaca terhadap kecepatan (risiko kemacetan) dan permintaan (prakiraan permintaan), per region.
     def effect(df, key):
         return df.groupBy(*key).agg(
             F.count("*").alias("zona_jam"),
