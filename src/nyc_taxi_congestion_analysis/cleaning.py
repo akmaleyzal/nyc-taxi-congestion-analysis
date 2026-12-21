@@ -1,13 +1,7 @@
-"""Trip-level metrics and drop rules. Each rule is (reason, condition-that-means-drop).
-
-A row gets the first reason whose condition is true, so the per-reason counts
-add up to the total rows dropped (no double counting).
-"""
-
 from pyspark.sql import Column, DataFrame
 from pyspark.sql import functions as F
 
-UNKNOWN_ZONES = [264, 265]  # TLC "Unknown" / "Outside of NYC"
+UNKNOWN_ZONES = [264, 265]
 
 
 def add_trip_metrics(df: DataFrame) -> DataFrame:
@@ -18,7 +12,6 @@ def add_trip_metrics(df: DataFrame) -> DataFrame:
 
 
 def rules() -> list[tuple[str, Column]]:
-    """Needs columns from add_trip_metrics plus src_year/src_month (month of the source file)."""
     c = F.col
     return [
         ("null_kolom_inti", c("tpep_pickup_datetime").isNull() | c("tpep_dropoff_datetime").isNull()
@@ -36,6 +29,5 @@ def rules() -> list[tuple[str, Column]]:
 
 
 def flag_drops(df: DataFrame) -> DataFrame:
-    """Adds `drop_reason` (null = row kept)."""
     reason = F.coalesce(*[F.when(cond, F.lit(name)) for name, cond in rules()])
     return df.withColumn("drop_reason", reason)

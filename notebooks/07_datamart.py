@@ -71,7 +71,6 @@ def _(F, PROCESSED, save, spark):
 
 @app.cell
 def _(F, PROCESSED, save, spark):
-    # P1: dampak kebijakan. Harian per region pickup: volume, pendapatan, fee, kecepatan.
     _dz = spark.read.parquet(str(PROCESSED / "dim_zone")).select(F.col("LocationID").alias("PULocationID"), "region")
     _trips = spark.read.parquet(str(PROCESSED / "trips")).join(F.broadcast(_dz), "PULocationID")
     fact_policy_daily = (
@@ -84,7 +83,6 @@ def _(F, PROCESSED, save, spark):
             F.round(F.percentile_approx("duration_min", 0.5, 2000), 3).alias("median_duration_min"),
         ).orderBy("date", "region").toPandas()
     )
-    # Kecepatan trip yang seluruhnya di dalam vs di luar CBD (pembanding paling bersih untuk efek kebijakan).
     _do = _dz.select(F.col("PULocationID").alias("DOLocationID"), F.col("region").alias("do_region"))
     fact_policy_route_weekly = (
         _trips.join(F.broadcast(_do), "DOLocationID")
@@ -108,7 +106,6 @@ def _(F, PROCESSED, save, spark):
 
 @app.cell
 def _(F, PROCESSED, Window, save, spark):
-    # P2: zona x jam dengan cuaca, plus rasio terhadap normal zona x jam x tipe hari (efek cuaca di Power BI).
     _zh = spark.read.parquet(str(PROCESSED / "zone_hour"))
     _w = Window.partitionBy("period", "zone", "hour_of_day", "is_weekend")
     _ok = F.col("n_trip") >= 10
@@ -131,7 +128,6 @@ def _(F, PROCESSED, Window, save, spark):
 
 @app.cell
 def _(F, PROCESSED, save, spark):
-    # P3: prediksi vs aktual di periode uji (walk-forward), untuk peta risiko dan audit galat.
     fact_congestion_pred = (
         spark.read.parquet(str(PROCESSED / "pred_congestion"))
         .withColumn("date", F.to_date("hour"))

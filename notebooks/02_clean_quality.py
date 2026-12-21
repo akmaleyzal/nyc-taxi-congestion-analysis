@@ -27,7 +27,6 @@ def _():
 
 @app.cell
 def _(F, RAW, spark):
-    # Kolom yang dipakai; kolom yang tidak ada di file tertentu diisi null (2024 tidak punya cbd_congestion_fee).
     COLS = {
         "VendorID": "int", "tpep_pickup_datetime": "timestamp", "tpep_dropoff_datetime": "timestamp",
         "passenger_count": "int", "trip_distance": "double", "RatecodeID": "int",
@@ -58,8 +57,6 @@ def _(F, RAW, spark):
 
 @app.cell
 def _(F, add_trip_metrics, flag_drops, raw):
-    # Baris tarif negatif = pembatalan/refund. Trip positif dengan kunci identik (vendor, waktu jemput & turun,
-    # zona asal & tujuan) adalah transaksi yang dibatalkan itu -> ikut dibuang agar volume trip tidak menggelembung.
     TWIN_KEY = ["VendorID", "tpep_pickup_datetime", "tpep_dropoff_datetime", "PULocationID", "DOLocationID"]
     _f = flag_drops(add_trip_metrics(raw))
     _neg = _f.where(F.col("drop_reason") == "tarif_negatif").select(*TWIN_KEY).distinct().withColumn("_twin", F.lit(True))
@@ -74,7 +71,6 @@ def _(F, add_trip_metrics, flag_drops, raw):
 
 @app.cell
 def _(F, flagged, mo):
-    # Satu pass Spark: jumlah baris per file dan per alasan buang.
     _counts = (
         flagged.groupBy("period", "src_month", F.coalesce("drop_reason", F.lit("(dipertahankan)")).alias("status"))
         .count().toPandas()
@@ -144,7 +140,6 @@ def _(TRIPS, spark):
 
 @app.cell
 def _(F, mo, plt, trips):
-    # Distribusi kecepatan & durasi: bin log10 dihitung di Spark, hanya ~100 baris yang dibawa ke driver.
     def log_hist(col):
         return (
             trips.where(F.col(col) > 0)
@@ -189,7 +184,6 @@ def _(F, mo, plt, trips):
 
 @app.cell
 def _(F, mo, trips):
-    # Masalah mutu 1: cbd_congestion_fee sebelum/sesudah 5 Jan 2025.
     _t25 = trips.where("year = 2025")
     cbd_fee_quality = (
         _t25.withColumn("periode", F.when(F.to_date("tpep_pickup_datetime") < F.lit("2025-01-05").cast("date"),
@@ -215,7 +209,6 @@ def _(F, mo, trips):
 
 @app.cell
 def _(F, mo, trips):
-    # Masalah mutu 2: kolom yang sering kosong per tahun.
     _cols = ["passenger_count", "RatecodeID", "congestion_surcharge", "airport_fee", "payment_type"]
     null_share = (
         trips.withColumn("period", F.concat_ws("Q", "year", F.ceil(F.col("month") / 3).cast("int")))

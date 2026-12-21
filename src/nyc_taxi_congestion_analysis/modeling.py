@@ -1,21 +1,13 @@
-"""Shared pieces for the congestion-risk and demand-forecast notebooks.
-
-Everything that depends on "normal" behaviour of a zone (its typical speed, demand, and the p25
-congestion threshold) is computed from the training rows of a fold only, so the test month never
-leaks into features or labels.
-"""
-
 from pyspark.ml.evaluation import BinaryClassificationEvaluator
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 
-# Walk-forward, expanding window: train on everything before the test month.
 FOLDS = [
     ("2025-01", "2025-01-01", "2025-02-01"),
     ("2025-02", "2025-02-01", "2025-03-01"),
     ("2025-03", "2025-03-01", "2025-04-01"),
 ]
-MIN_TRIP = 10  # zone-hours below this have an unstable median speed (checkpoint decision)
+MIN_TRIP = 10
 WEATHER = ["temp_c", "precip_mm", "precip_trace", "is_rain", "is_snow", "is_fog",
            "visibility_km", "wind_speed", "rel_humidity"]
 CALENDAR = ["hour_of_day", "dow", "is_weekend", "is_holiday", "post_policy"]
@@ -31,7 +23,6 @@ def split(df: DataFrame, test_start: str, test_end: str, train_start: str | None
 
 
 def zone_norms(train: DataFrame):
-    """Per zone x hour-of-day x weekend: typical speed and demand. Per zone: p25 speed threshold."""
     ok = F.col("n_trip") >= MIN_TRIP
     by_slot = train.groupBy("zone", "hour_of_day", "is_weekend").agg(
         F.avg(F.when(ok, F.col("median_mph"))).alias("mph_norm"),
@@ -43,7 +34,6 @@ def zone_norms(train: DataFrame):
 
 
 def add_norm_features(df: DataFrame, by_slot: DataFrame, by_zone: DataFrame) -> DataFrame:
-    """Lags expressed as deviation from the zone's normal; missing lags -> 1.0 (normal) + a flag."""
     out = df.join(F.broadcast(by_slot), ["zone", "hour_of_day", "is_weekend"], "left") \
             .join(F.broadcast(by_zone), "zone", "left")
     for lag in ("1h", "1d", "1w"):

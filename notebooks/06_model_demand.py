@@ -41,7 +41,6 @@ def _():
 @app.cell
 def _(F, PROCESSED, spark):
     _zh = spark.read.parquet(str(PROCESSED / "zone_hour")).where("series = '2024Q4-2025Q1'")
-    # Zona aktif dipilih dari Q4 2024 saja (selalu bagian data latih di semua lipatan).
     active_zones = (
         _zh.where("period = '2024Q4'").groupBy("zone").agg(F.avg("n_trip").alias("avg_trip"))
         .where("avg_trip >= 5").select("zone")
@@ -69,7 +68,6 @@ def _(M):
          "demand_dev_1h", "demand_dev_1d", "demand_dev_1w"]
         + M.WEATHER
     )
-    # Linear Regression: jam & hari sebagai one-hot (efeknya tidak linear), tanpa ID zona mentah.
     LR_NUMERIC = [c for c in FEATURES if c not in ("zone", "hour_of_day", "dow", "hour_sin", "hour_cos")]
     return FEATURES, LR_NUMERIC
 
@@ -99,7 +97,6 @@ def _(F, FEATURES, LR_NUMERIC, LinearRegression, OneHotEncoder, Pipeline, SparkX
         return v.withColumn("features", array_to_vector(vector_to_array("_v"))).drop("_v")
 
     def to_trips(pred_df, col="prediction"):
-        # Kembali ke skala trip; prakiraan negatif tidak masuk akal -> 0.
         return pred_df.withColumn("pred", F.greatest(F.expm1(F.col(col)), F.lit(0.0)))
 
     def fit_xgb(train, test):
@@ -168,7 +165,6 @@ def _(F, PROCESSED, mo, predictions, spark):
     PRED_PATH = PROCESSED / "pred_demand"
     _all.write.mode("overwrite").parquet(str(PRED_PATH))
     _pred = spark.read.parquet(str(PRED_PATH))
-    # Keterbatasan dalam angka: galat per region dan kondisi cuaca.
     _err = F.abs(F.col("pred") - F.col("n_trip"))
     error_by_group = (
         _pred.groupBy("model", "region", "weather_cat").agg(
@@ -208,7 +204,6 @@ def _(FEATURES, LR_NUMERIC, MODEL, final, mo, np, pd):
     )
     importance["% gain"] = (100 * importance.gain / importance.gain.sum()).round(1)
 
-    # Koefisien Linear Regression pada skala log: exp(b) - 1 = perubahan % permintaan per satu unit fitur.
     _lr = final["lr"].stages[-1]
     _coef = np.array(_lr.coefficients.toArray())[: len(LR_NUMERIC)]
     lr_coefficients = pd.DataFrame({"fitur": LR_NUMERIC, "koefisien_log": _coef})

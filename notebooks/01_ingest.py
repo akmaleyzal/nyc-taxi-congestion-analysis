@@ -41,8 +41,6 @@ def _(RAW, shutil, urllib):
         "HourlyVisibility", "HourlyWindSpeed", "HourlyRelativeHumidity",
     ])
 
-    # Q1 2024 = pembanding kebijakan (YoY); Q4 2024 = deret latih bersambung untuk model permintaan;
-    # Q1 2025 = data utama pasca congestion pricing.
     PERIODS = {"2024q1": (2024, (1, 2, 3)), "2024q4": (2024, (10, 11, 12)), "2025q1": (2025, (1, 2, 3))}
 
     files = {}
@@ -119,7 +117,6 @@ def _(RAW, files, mo, pd, pq, status):
 
 @app.cell
 def _(RAW, mo, pq, status):
-    # Schema drift: kolom yang tidak ada di sebagian file (2024 belum punya cbd_congestion_fee).
     _schemas = {p.name: set(pq.read_schema(p).names) for p in sorted((RAW / "taxi").glob("*.parquet")) if status}
     _all = set.union(*_schemas.values())
     schema_diff = {name: sorted(_all - cols) for name, cols in _schemas.items()}

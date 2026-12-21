@@ -63,7 +63,6 @@ def _(M):
         + [f"mph_dev_{l}_missing" for l in ("1h", "1d", "1w")]
         + [f"demand_dev_{l}" for l in ("1h", "1d", "1w")]
     )
-    # MLP tidak memakai ID zona mentah (angka ID tidak bermakna jarak); info zona lewat mph_norm, p25, demand_norm.
     MLP_FEATURES = [c for c in FEATURES if c not in ("zone", "hour_of_day")]
     return FEATURES, MLP_FEATURES
 
@@ -86,7 +85,6 @@ def _(F, FEATURES, M):
 
         train, test = prep(train_raw), prep(test_raw)
         pos = train.agg(F.avg("label")).first()[0]
-        # Bobot kelas: kelas macet (minoritas) diberi bobot n_negatif / n_positif.
         train = train.withColumn("w", F.when(F.col("label") == 1, (1 - pos) / pos).otherwise(1.0))
         return train.cache(), test.cache(), pos
 
@@ -96,13 +94,11 @@ def _(F, FEATURES, M):
 @app.cell
 def _(F, M, VectorAssembler, array_to_vector, vector_to_array):
     def dense_features(df, cols):
-        # VectorAssembler bisa menghasilkan sparse vector; XGBoost butuh dense agar 0 tidak dianggap missing.
         v = VectorAssembler(inputCols=cols, outputCol="_v").transform(df)
         return v.withColumn("features", array_to_vector(vector_to_array("_v"))).drop("_v")
 
     def baselines(test):
         rows = {"Baseline: kelas mayoritas": M.classification_metrics(test.withColumn("pred", F.lit(0.0)), score=None)}
-        # Skor = p25 / kecepatan acuan: makin besar, makin mungkin di bawah ambang (bisa dibandingkan AUC-nya).
         for col, name in (("mph_norm", "Baseline: slot historis (zona × jam × tipe hari)"),
                           ("mph_lag1h", "Baseline: sama dengan 1 jam lalu"),
                           ("mph_lag1w", "Baseline: sama dengan pekan lalu")):
@@ -136,7 +132,6 @@ def _(F, FEATURES, SparkXGBClassifier, dense_features, vector_to_array):
 @app.cell
 def _(F, MLP_FEATURES, ROOT, distributor, np, shutil, spark):
     def train_mlp(shard_dir, n_features, pos_weight, epochs, seed):
-        # Berjalan di tiap proses DDP yang diluncurkan Spark TorchDistributor.
         import glob
 
         import numpy as np
@@ -148,7 +143,7 @@ def _(F, MLP_FEATURES, ROOT, distributor, np, shutil, spark):
         dist.init_process_group("gloo")
         rank, world = dist.get_rank(), dist.get_world_size()
         torch.manual_seed(seed)
-        files = sorted(glob.glob(f"{shard_dir}/*.parquet"))[rank::world]  # tiap proses membaca shard berbeda
+        files = sorted(glob.glob(f"{shard_dir}/*.parquet"))[rank::world]
         df = pd.concat([pd.read_parquet(f) for f in files])
         x = torch.tensor(np.stack(df["x"].to_numpy()), dtype=torch.float32)
         y = torch.tensor(df["label"].to_numpy(), dtype=torch.float32).unsqueeze(1)
@@ -159,7 +154,6 @@ def _(F, MLP_FEATURES, ROOT, distributor, np, shutil, spark):
         opt = torch.optim.Adam(model.parameters(), lr=1e-3)
         loss_fn = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor([pos_weight]))
         bs = 1024
-        # Semua proses harus melakukan jumlah langkah yang sama (all-reduce DDP): ambil minimum antar shard.
         steps = torch.tensor([len(x) // bs])
         dist.all_reduce(steps, op=dist.ReduceOp.MIN)
         history = []
@@ -192,7 +186,6 @@ def _(F, MLP_FEATURES, ROOT, distributor, np, shutil, spark):
 
         shard_dir = ROOT / "tmp" / f"mlp_train_{fold}"
         shutil.rmtree(shard_dir, ignore_errors=True)
-        # Spark menulis data latih terstandar ke 4 shard Parquet; 2 proses DDP masing-masing membaca 2 shard.
         standardized.repartition(4).write.parquet(str(shard_dir))
         out = distributor(num_processes=2).run(
             train_mlp, str(shard_dir).replace("\\", "/"), len(MLP_FEATURES), (1 - pos) / pos, 8, 42)
@@ -215,7 +208,6 @@ def _(F, MLP_FEATURES, ROOT, distributor, np, shutil, spark):
 
 @app.cell
 def _(F, M, baselines, build_fold, fit_mlp, fit_xgb, pd, zh):
-    # Walk-forward: tiap lipatan melatih ulang kedua model dengan data sampai sebelum bulan uji.
     results, predictions, mlp_history = [], [], {}
     final = {}
     for fold, test_start, test_end in M.FOLDS:
@@ -262,7 +254,6 @@ def _(F, PROCESSED, mo, predictions, spark):
     PRED_PATH = PROCESSED / "pred_congestion"
     _all.write.mode("overwrite").parquet(str(PRED_PATH))
     _pred = spark.read.parquet(str(PRED_PATH))
-    # Keterbatasan dalam angka: selisih %macet prediksi vs aktual per region dan kondisi cuaca.
     gap_by_group = (
         _pred.groupBy("model", "lipatan", "region", "weather_cat").agg(
             F.count("*").alias("zona_jam"),

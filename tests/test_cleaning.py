@@ -8,7 +8,6 @@ def test_flag_drops_picks_first_matching_reason():
     spark = get_spark("test", memory="1g")
     t0 = dt(2025, 1, 10, 8, 0)
     rows = [
-        # pickup, dropoff, distance, PU, DO, fare, total, expected
         (t0, dt(2025, 1, 10, 8, 20), 3.0, 161, 236, 15.0, 20.0, None),
         (t0, t0, 1.0, 161, 236, 5.0, 8.0, "durasi_nol_atau_negatif"),
         (dt(2024, 12, 31, 23, 50), dt(2025, 1, 1, 0, 5), 2.0, 161, 236, 9.0, 12.0, "pickup_di_luar_bulan_file"),

@@ -30,9 +30,7 @@ def _():
 
 @app.cell
 def _(RAW, Transformer, pd, shapefile):
-    # Centroid zona dari shapefile TLC (NY State Plane, feet) -> lat/lon WGS84.
     def polygon_centroid(points, parts):
-        # Area-weighted centroid over all rings (holes have opposite winding, so they subtract).
         bounds = list(parts) + [len(points)]
         a_sum = cx = cy = 0.0
         for s, e in zip(bounds[:-1], bounds[1:]):
@@ -51,23 +49,20 @@ def _(RAW, Transformer, pd, shapefile):
             _x, _y = polygon_centroid(_shp.points, _shp.parts)
             _lon, _lat = _to_wgs.transform(_x, _y)
             _rows.append({"LocationID": int(_rec["LocationID"]), "lat": _lat, "lon": _lon})
-    # Beberapa LocationID muncul >1 kali di shapefile -> rata-rata.
     centroids = pd.DataFrame(_rows).groupby("LocationID", as_index=False).mean()
     return (centroids,)
 
 
 @app.cell
 def _(RAW, centroids, pd):
-    STATION_COORDS = {  # lat, lon stasiun NOAA
+    STATION_COORDS = {
         "central_park": (40.7790, -73.9693),
         "laguardia": (40.7794, -73.8803),
         "jfk": (40.6386, -73.7622),
     }
-    # Congestion Relief Zone = Manhattan di selatan (dan termasuk) 60th St. LocationID TLC yang seluruhnya
-    # di dalam zona itu; Central Park, Lincoln Sq, Lenox Hill, UES/UWS dan pulau-pulau tidak termasuk.
     CBD_ZONES = {4, 12, 13, 45, 48, 50, 68, 79, 87, 88, 90, 100, 107, 113, 114, 125, 137, 144, 148, 158,
                  161, 162, 163, 164, 170, 186, 209, 211, 224, 229, 230, 231, 232, 233, 234, 246, 249, 261}
-    AIRPORT_ZONES = {1, 132, 138}  # Newark, JFK, LaGuardia
+    AIRPORT_ZONES = {1, 132, 138}
 
     _lookup = pd.read_csv(RAW / "zones" / "taxi_zone_lookup.csv")
     dim_zone = _lookup.merge(centroids, on="LocationID", how="left")
@@ -76,7 +71,7 @@ def _(RAW, centroids, pd):
         if pd.isna(row.lat):
             return "central_park"
         return min(STATION_COORDS, key=lambda s: (STATION_COORDS[s][0] - row.lat) ** 2
-                   + ((STATION_COORDS[s][1] - row.lon) * 0.76) ** 2)  # cos(40.7°) untuk skala bujur
+                   + ((STATION_COORDS[s][1] - row.lon) * 0.76) ** 2)
 
     dim_zone["station"] = dim_zone.apply(nearest_station, axis=1)
     dim_zone["region"] = dim_zone.LocationID.map(
@@ -87,11 +82,7 @@ def _(RAW, centroids, pd):
 
 @app.cell
 def _(F, RAW, Window, spark):
-    # Cuaca NOAA LCD: ambil laporan rutin FM-15 (jam :51). DATE ditulis dalam Local Standard Time (UTC-5,
-    # tanpa DST), jadi diberi offset -05:00 lalu dibaca dalam zona waktu sesi (America/New_York).
-    # Observasi jam hh:51 dipakai untuk jam hh+1 -> cuaca yang sudah diketahui saat jam dimulai.
     def _num(c):
-        # Nilai berbendera ("1.2s" = suspect) diambil angkanya; kosong -> null (ANSI mode: try_cast).
         return F.regexp_extract(F.col(c), r"(-?\d+(\.\d+)?)", 1).try_cast("double")
 
     _lcd = (
@@ -112,8 +103,6 @@ def _(F, RAW, Window, spark):
         )
         .dropDuplicates(["station", "hour"])
     )
-    # Grid jam lengkap per stasiun: Q1 2024, lalu deret bersambung Okt 2024 - Mar 2025.
-    # Jam kosong diisi observasi terakhir maks 3 jam sebelumnya.
     _ranges = [("2024-01-01 00:00:00", "2024-03-31 23:00:00"), ("2024-10-01 00:00:00", "2025-03-31 23:00:00")]
     _grid = (
         spark.createDataFrame(_ranges, ["start", "end"])
@@ -127,7 +116,6 @@ def _(F, RAW, Window, spark):
         _grid.join(_lcd, ["station", "hour"], "left")
         .select("station", "hour", *[F.last(c, ignorenulls=True).over(_w).alias(c) for c in _cols])
     )
-    # Celah panjang (mis. Central Park 2025 kosong ~100 jam) diisi dari stasiun terdekat lain.
     _backup = {"central_park": "laguardia", "laguardia": "central_park", "jfk": "laguardia"}
     _fb = (
         _filled.withColumnRenamed("station", "backup_station")
@@ -140,7 +128,7 @@ def _(F, RAW, Window, spark):
         .withColumn("weather_from_backup", F.col("temp_c").isNull() & F.col("fb_temp_c").isNotNull())
         .select("station", "hour", "weather_from_backup",
                 *[F.when(F.col("temp_c").isNull(), F.col(f"fb_{c}")).otherwise(F.col(c)).alias(c) for c in _cols])
-        .withColumn("is_snow", F.col("wx").rlike(r"SN|PL|GS"))  # FZRA/FZFG -> hujan/kabut
+        .withColumn("is_snow", F.col("wx").rlike(r"SN|PL|GS"))
         .withColumn("is_rain", F.col("wx").rlike(r"RA|DZ") | (F.col("precip_mm") > 0))
         .withColumn("is_fog", F.col("wx").rlike(r"FG|BR"))
         .withColumn("weather_cat", F.when(F.col("is_snow"), "Salju").when(F.col("is_rain"), "Hujan").otherwise("Kering"))
@@ -176,7 +164,6 @@ def _(F, PROCESSED, spark):
 
 @app.cell
 def _(CBD_ZONES, F, mo, trips):
-    # Sanity check daftar CBD: pickup di CBD (2025, >= 5 Jan) seharusnya hampir selalu kena fee.
     _share = (
         trips.where("year = 2025 AND tpep_pickup_datetime >= '2025-01-05'")
         .groupBy("PULocationID").agg(
@@ -219,18 +206,15 @@ def _(F, trips):
 def _(F, PROCESSED, WEATHER, Window, dim_zone, spark, zone_agg):
     _zones = spark.createDataFrame(dim_zone[["LocationID", "region", "station"]]).withColumnRenamed("LocationID", "zone")
     _weather = spark.read.parquet(str(WEATHER))
-    # Grid lengkap: setiap zona yang pernah punya trip × setiap jam Q1 2024 dan Q1 2025.
     _grid = (
         zone_agg.select("zone").distinct()
         .crossJoin(_weather.select("hour").distinct())
         .join(F.broadcast(_zones), "zone")
     )
 
-    # Libur federal + hari dengan pola perjalanan libur (Jumat setelah Thanksgiving, 24 & 31 Des).
     HOLIDAYS = ["2024-01-01", "2024-01-15", "2024-02-19",
                 "2024-10-14", "2024-11-11", "2024-11-28", "2024-11-29", "2024-12-24", "2024-12-25", "2024-12-31",
                 "2025-01-01", "2025-01-20", "2025-02-17"]
-    # Lag dihitung per deret bersambung: Q1 2024 sendiri, Okt 2024 - Mar 2025 satu deret.
     _series = F.when(F.col("hour") < F.lit("2024-04-01").cast("timestamp"), "2024Q1").otherwise("2024Q4-2025Q1")
     _w = Window.partitionBy("zone", "series").orderBy("hour")
     zone_hour = (
@@ -243,7 +227,7 @@ def _(F, PROCESSED, WEATHER, Window, dim_zone, spark, zone_agg):
         .withColumn("period", F.concat_ws("Q", F.year("hour"), F.quarter("hour")))
         .withColumn("date", F.to_date("hour"))
         .withColumn("hour_of_day", F.hour("hour"))
-        .withColumn("dow", F.dayofweek("hour"))  # 1 = Minggu
+        .withColumn("dow", F.dayofweek("hour"))
         .withColumn("is_weekend", F.col("dow").isin(1, 7))
         .withColumn("is_holiday", F.col("date").cast("string").isin(HOLIDAYS))
         .withColumn("post_policy", F.col("hour") >= F.lit("2025-01-05 00:00:00").cast("timestamp"))

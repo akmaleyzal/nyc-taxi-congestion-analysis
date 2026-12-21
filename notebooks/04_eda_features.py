@@ -16,7 +16,6 @@ def _():
     from nyc_taxi_congestion_analysis.spark import PROCESSED, get_spark
 
     spark = get_spark("04-eda")
-    # Checkpoint EDA memakai Q1 saja (2024 vs 2025, musim sama); Q4 2024 hanya untuk model prakiraan permintaan.
     zh = spark.read.parquet(str(PROCESSED / "zone_hour")).where("month <= 3")
     mo.md(
         """
@@ -32,7 +31,6 @@ def _():
 
 @app.cell
 def _(F, mo, pd, zh):
-    # 1. Cakupan: berapa zona-jam punya trip cukup agar median kecepatannya stabil?
     _rows = []
     for _n in (1, 5, 10, 20, 50):
         _r = zh.agg(
@@ -58,8 +56,7 @@ def _(F, mo, pd, zh):
 
 @app.cell
 def _(F, mo, zh):
-    MIN_TRIP = 10  # kandidat; diputuskan di checkpoint
-    # 2. Kandidat target B: 8 mph tetap vs persentil-25 per zona (dari Jan–Feb 2025 saja, tidak bocor ke Maret).
+    MIN_TRIP = 10
     _base = zh.where(f"year = 2025 AND n_trip >= {MIN_TRIP}")
     _p25 = _base.where("month <= 2").groupBy("zone").agg(
         F.percentile_approx("median_mph", 0.25, 1000).alias("p25_zone"))
@@ -83,8 +80,6 @@ def _(F, mo, zh):
 
 @app.cell
 def _(F, MIN_TRIP, Window, zh):
-    # Normalisasi: bandingkan tiap zona-jam dengan rata-rata zona yang sama, jam yang sama, tipe hari yang sama
-    # (tahun yang sama). Tanpa ini efek cuaca tercampur efek jam (mis. salju malam = jalan memang sepi).
     _w = Window.partitionBy("year", "zone", "hour_of_day", "is_weekend")
     _ok = F.col("n_trip") >= MIN_TRIP
     zh_norm = (
@@ -100,7 +95,6 @@ def _(F, MIN_TRIP, Window, zh):
 
 @app.cell
 def _(F, mo, plt, zh_norm):
-    # 3. Efek cuaca terhadap kecepatan (risiko kemacetan) dan permintaan (prakiraan permintaan), per region.
     def effect(df, key):
         return df.groupBy(*key).agg(
             F.count("*").alias("zona_jam"),
@@ -120,7 +114,6 @@ def _(F, mo, plt, zh_norm):
         zh_norm.withColumn("suhu_bin_c", (F.floor(F.col("temp_c") / 5) * 5).cast("int"))
         .where(F.col("suhu_bin_c").isNotNull()), ["suhu_bin_c"])
     fog_effect = effect(zh_norm.where(F.col("is_fog").isNotNull()), ["is_fog"])
-    # Stabilitas antar tahun: bila efek mirip di 2024 dan 2025, menggabungkan 2024 ke data latih lebih aman.
     weather_by_year = effect(zh_norm.withColumn("presip_berat", F.col("precip_mm") > 3), ["weather_cat", "presip_berat", "year"])
 
     _fig, _ax = plt.subplots(1, 2, figsize=(11, 3.4))
@@ -144,7 +137,6 @@ def _(F, mo, plt, zh_norm):
 
 @app.cell
 def _(F, MIN_TRIP, mo, np, plt, zh):
-    # 4. Pola jam × hari (CBD, 2025): kandidat fitur kalender.
     _ok = F.col("n_trip") >= MIN_TRIP
     _hm = (
         zh.where("year = 2025 AND region = 'CBD'")
@@ -172,9 +164,6 @@ def _(F, MIN_TRIP, mo, np, plt, zh):
 
 @app.cell
 def _(F, MIN_TRIP, mo, pd, zh, zh_norm):
-    # 5. Kekuatan fitur lag (nilai yang sudah diketahui sebelum jam itu).
-    # Korelasi gabungan semua zona sebagian besar hanya mengukur "zona ramai tetap ramai"; yang relevan untuk
-    # target macet (relatif terhadap normal zona) adalah korelasi pada *simpangan* dari normal zona×jam×tipe hari.
     _m = zh.where(f"year = 2025 AND n_trip >= {MIN_TRIP}")
     _d = (zh.where("year = 2025").withColumn("log_n", F.log1p("n_trip"))
           .withColumn("log_lag1h", F.log1p("n_trip_lag1h")).withColumn("log_lag1w", F.log1p("n_trip_lag1w")))
@@ -199,7 +188,6 @@ def _(F, MIN_TRIP, mo, pd, zh, zh_norm):
 
 @app.cell
 def _(F, mo, zh_norm):
-    # 6. Libur & akhir pekan.
     calendar_effect = (
         zh_norm.groupBy("year", "is_weekend", "is_holiday").agg(
             F.round(F.avg("n_trip"), 2).alias("rata2_trip_per_zona_jam"),
@@ -213,7 +201,6 @@ def _(F, mo, zh_norm):
 
 @app.cell
 def _(F, PROCESSED, mo, spark):
-    # 7. Jumlah kejadian cuaca per bulan: cukupkah 2025 saja untuk belajar & menguji efek salju/hujan?
     weather_hours = (
         spark.read.parquet(str(PROCESSED / "weather_hourly"))
         .withColumn("tahun", F.year("hour")).withColumn("bulan", F.month("hour"))
@@ -232,7 +219,6 @@ def _(F, PROCESSED, mo, spark):
 
 @app.cell
 def _(F, mo, plt, zh):
-    # 8. Pratinjau P1: trip & kecepatan mingguan CBD vs non-CBD, 2024 vs 2025 (dasar DiD).
     _wk = (
         zh.where("region != 'Bandara'")
         .withColumn("minggu", F.weekofyear("hour"))
@@ -272,8 +258,6 @@ def _(F, mo, plt, zh):
 
 @app.cell
 def _(F, PROCESSED, mo, spark):
-    # 8b. Kecepatan per trip menurut asal-tujuan: trip CBD->CBD seluruhnya di dalam zona tarif, jadi efek
-    # kebijakan pada kecepatan paling murni terlihat di sana (trip dari CBD ke bandara sebagian besar di luar).
     _dz = spark.read.parquet(str(PROCESSED / "dim_zone")).select("LocationID", "region")
     _t = (
         spark.read.parquet(str(PROCESSED / "trips"))
