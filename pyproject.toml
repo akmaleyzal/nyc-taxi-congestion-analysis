@@ -1,23 +1,26 @@
 [project]
 name = "nyc-taxi-congestion-analysis"
 version = "0.1.0"
-description = "Add your description here"
+description = "NYC yellow taxi x NOAA weather: congestion pricing impact, zone-hour congestion and demand models with Spark"
 readme = "README.md"
 authors = [
     { name = "Maleyzal", email = "akmaleyzal@gmail.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.12,<3.13"
 dependencies = [
-    "matplotlib>=3.11.2",
-    "numpy>=2.5.5",
-    "pandas>=3.1.2",
-    "polars>=2.2.0",
-    "scikit-learn>=1.10.0",
-    "sparks>=0.1.0",
+    "marimo>=0.10",
+    "matplotlib>=3.9",
+    "pandas>=2.2,<3",
+    "pyarrow>=17",
+    "pyproj>=3.8.0",
+    "pyshp>=2.3",
+    "pyspark>=4.0",
+    "torch>=2.16.0",
+    "xgboost>=2.1",
 ]
 
-[project.scripts]
-nyc-taxi-congestion-analysis = "nyc_taxi_congestion_analysis:main"
+[dependency-groups]
+dev = ["pytest>=8"]
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
