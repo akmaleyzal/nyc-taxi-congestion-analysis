@@ -1,0 +1,78 @@
+{
+  "method": "Exact PyArrow/NumPy replication of src/nyc_taxi_congestion_analysis/cleaning.py + kembaran_tarif_negatif",
+  "period_totals": {
+    "2024Q1": {
+      "raw": 9554778,
+      "clean": 9027545,
+      "spark_datamart_trips": 9027545,
+      "diff_vs_spark": 0,
+      "dropped": 527233,
+      "drop_pct": 5.518
+    },
+    "2024Q4": {
+      "raw": 11148511,
+      "clean": 10447114,
+      "spark_datamart_trips": 10447115,
+      "diff_vs_spark": -1,
+      "dropped": 701397,
+      "drop_pct": 6.291
+    },
+    "2025Q1": {
+      "raw": 11198026,
+      "clean": 10159451,
+      "spark_datamart_trips": 10159451,
+      "diff_vs_spark": 0,
+      "dropped": 1038575,
+      "drop_pct": 9.275
+    },
+    "total": {
+      "raw": 31901315,
+      "clean": 29634110,
+      "spark_datamart_trips": 29634111,
+      "diff_vs_spark": -1,
+      "dropped": 2267205,
+      "drop_pct": 7.107
+    }
+  },
+  "stats_summary": {
+    "mph": {
+      "n": 29634110,
+      "mean": 10.865,
+      "stddev": 6.221,
+      "median": 9.316,
+      "p95": 23.939,
+      "max": 80.0,
+      "skewness": 1.928
+    },
+    "duration_min": {
+      "n": 29634110,
+      "mean": 16.118,
+      "stddev": 12.81,
+      "median": 12.633,
+      "p95": 40.983,
+      "max": 179.967,
+      "skewness": 2.445
+    },
+    "trip_distance": {
+      "n": 29634110,
+      "mean": 3.237,
+      "stddev": 4.088,
+      "median": 1.75,
+      "p95": 12.4,
+      "max": 90.2,
+      "skewness": 2.749
+    },
+    "total_amount": {
+      "n": 29634110,
+      "mean": 27.647,
+      "stddev": 173.064,
+      "median": 21.0,
+      "p95": 77.81,
+      "max": 863380.37,
+      "skewness": 4450.479
+    }
+  },
+  "pre_cbd_2025_clean_total": 331912,
+  "pre_cbd_2025_clean_fee_gt0_count": 380,
+  "pre_cbd_2025_clean_fee_gt0_sum": 285.0
+}

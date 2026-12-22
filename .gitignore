@@ -234,3 +234,4 @@ tmp/
 
 # large datamart CSVs (Parquet versions are committed)
 data/datamart/fact_*.csv
+data/datamart.zip
